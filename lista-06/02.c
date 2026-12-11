@@ -5,6 +5,13 @@ void printfVet(int* vet, int tam) {
     printf("\n");
 }
 
+void remover(int* vet, int I, int tam) {
+    for (int i = I; i < (tam - 1); i++) {
+        vet[i] = vet[i+1];
+    }
+    vet[tam-1] = 0;
+}
+
 int main(void) {
     int n = 5;
     int vet[5];
@@ -18,13 +25,7 @@ int main(void) {
     int I;
     scanf("%d", &I);
 
-    for (int i = I; i < (n - 1); i++) {
-        vet[i] = vet[i+1];
-    }
-    vet[n-1] = 0;
+    remover(vet, I, n);    
 
-    for (int i = 0; i < n; i++) {
-        printf("%d ", vet[i]);
-    }
-    printf("\n");
+    printfVet(vet, n);
 }
